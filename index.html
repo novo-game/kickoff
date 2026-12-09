@@ -16,9 +16,9 @@ dialog:not([open]){display:none}.startup-notice p{margin:6px 0 0;line-height:1.5
 #resultScreen{max-width:620px;margin:0 auto}.result-card{position:relative;overflow:hidden;border:1px solid #5b8ad6;border-radius:24px;padding:26px 28px 21px;background:linear-gradient(125deg,#102b60,#0c172c 76%);box-shadow:0 25px 65px #0003}.result-card:before{content:"";position:absolute;width:260px;height:260px;right:-185px;top:-100px;border:36px solid rgba(75,139,255,.15);border-radius:50%;pointer-events:none}.result-topline{display:flex;justify-content:space-between;gap:10px;color:var(--accent-soft);font-size:9px;letter-spacing:.1em;margin-bottom:20px}.result-stamp{font-weight:700;letter-spacing:.04em;color:var(--accent)}.result-card h1{font-size:35px;letter-spacing:-.04em;margin-bottom:13px;display:flex;justify-content:space-between;gap:10px;align-items:center}.result-spark{font-size:36px;color:var(--accent);font-weight:400}.result-person{display:flex;align-items:center;gap:11px;flex-wrap:wrap;margin-bottom:23px;font-size:16px;line-height:1.3}.result-person strong{overflow-wrap:anywhere}.result-person>span{color:var(--accent);border:1px solid #5b7db3;font-size:11px;font-weight:700;border-radius:5px;padding:4px 8px}.result-stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px}.result-stats>div{background:#08152e;border:1px solid #375c94;border-radius:14px;padding:16px 17px}.stat-number{font-size:49px;line-height:1;letter-spacing:-.05em;color:var(--accent);display:block;font-weight:700;font-variant-numeric:tabular-nums}.stat-number small{font-size:22px;letter-spacing:-.03em;font-weight:400;color:#95add5;margin-left:4px}.stat-label{display:block;color:#bccfeb;font-size:11px;margin-top:8px}.result-levels{display:grid;gap:0;border-top:1px solid var(--line)}.result-level{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0;font-size:12px}.result-level>span:first-child{font-weight:700;color:#e3ebfa}.result-level-status{font-size:10px;color:var(--muted);margin-left:auto}.result-level-status.passed{color:var(--accent)}.result-level-score{min-width:35px;text-align:right;font-weight:700;color:#f5f8ff;font-variant-numeric:tabular-nums}.result-meta{display:flex;justify-content:space-between;gap:12px;margin-top:14px;font-size:10px;color:#b4c7e6;font-variant-numeric:tabular-nums}.screenshot-note{margin:17px 0 0;color:var(--accent);font-size:12px;font-weight:700;text-align:center}.write-button{display:none;width:100%;min-height:110px;text-align:left;align-items:flex-start;background:#080f20;color:var(--text);border:1px solid #506b97;border-radius:12px;padding:14px 15px;font:inherit;font-size:16px;line-height:1.5;cursor:text;white-space:pre-wrap;overflow-wrap:anywhere}
 .write-button.empty{color:#7f8fab}.write-button:disabled{opacity:.6}
 @media (max-width:1000px) and (pointer:coarse){.write-button{display:block}#promptInput{display:none}}
-.write-sheet{position:fixed;inset:0;z-index:60;background:#05070d;overscroll-behavior:contain;touch-action:none}
+.write-sheet{position:fixed;inset:0;z-index:60;background:#05070d;overscroll-behavior:contain;touch-action:manipulation}
 .write-sheet[hidden]{display:none}
-.sheet-inner{position:absolute;left:0;right:0;top:0;height:var(--sheet-h,100%);display:flex;flex-direction:column;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));will-change:transform}
+.sheet-inner{position:absolute;left:0;right:0;top:0;height:var(--sheet-h,100%);display:flex;flex-direction:column;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px))}
 .sheet-top{flex:0 0 auto;display:flex;align-items:center;gap:8px;min-height:32px}
 .sheet-top strong{font-size:14px;letter-spacing:.01em}
 .sheet-lives{font-size:11px;color:var(--muted);margin-right:auto}
@@ -33,7 +33,7 @@ dialog:not([open]){display:none}.startup-notice p{margin:6px 0 0;line-height:1.5
 .sheet-hints li{flex:0 0 auto;white-space:nowrap;border:1px solid #3f6097;background:#14294c;border-radius:8px;font-size:12px;padding:5px 9px;color:#d8e7ff}
 .sheet-error{flex:0 0 auto;margin:0}
 .sheet-compose{flex:0 0 auto;display:flex;gap:8px;align-items:stretch}
-#sheetInput{flex:1 1 auto;min-width:0;display:block;height:78px;resize:none;background:#080f20;color:var(--text);border:1px solid #6199ff;border-radius:14px;padding:10px 12px;font:inherit;font-size:16px;line-height:1.4;touch-action:pan-y;outline:none;box-shadow:0 0 0 3px rgba(97,153,255,.18)}
+#sheetInput{flex:1 1 auto;min-width:0;display:block;height:92px;resize:none;overflow-y:auto;overscroll-behavior:contain;-webkit-user-select:text;user-select:text;background:#080f20;color:var(--text);border:1px solid #6199ff;border-radius:14px;padding:10px 12px;font:inherit;font-size:16px;line-height:1.4;touch-action:auto;outline:none;box-shadow:0 0 0 3px rgba(97,153,255,.18)}
 .sheet-check{flex:0 0 74px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:14px;border:1px solid #6199ff;background:var(--brand);color:#fff;font:inherit;font-size:13px;font-weight:800;box-shadow:0 8px 22px rgba(0,25,101,.45);touch-action:manipulation;transition:transform .12s}
 .sheet-check:active{transform:scale(.96)}
 .sheet-check-arrow{font-size:20px;line-height:1}
@@ -46,6 +46,18 @@ dialog:not([open]){display:none}.startup-notice p{margin:6px 0 0;line-height:1.5
 .write-sheet.leaving{opacity:0;transition:opacity .15s ease}
 @media (prefers-reduced-motion:reduce){.write-sheet,.write-sheet *{transition:none!important}}
 html.sheet-open,html.sheet-open body{overflow:hidden}
+.attempt-banner{display:flex;flex-direction:column;gap:3px;margin-top:12px;padding:12px 14px;border-radius:14px;background:#3a1d22;border:1px solid #ff8f8a;color:#ffe4e1;animation:bannerIn .35s ease}
+.attempt-banner[hidden]{display:none}.attempt-banner strong{font-size:15px;color:#fff}.attempt-banner span{font-size:13px;line-height:1.4}
+.attempt-banner #attemptLives{font-weight:700;color:#ffb3ae}
+.sheet-result{flex:0 0 auto;display:flex;flex-direction:column;gap:1px;padding:7px 11px;border-radius:12px;background:#3a1d22;border:1px solid #ff8f8a;color:#ffe4e1;font-size:12px;line-height:1.35;animation:bannerIn .3s ease;transition:opacity .2s}
+.sheet-result[hidden]{display:none}.sheet-result strong{font-size:13.5px;color:#fff}.sheet-result.stale{opacity:.55}
+.tries-label.hit,.sheet-lives.hit{animation:lifeHit .7s ease;color:#fff!important;background:#b3261e!important}
+.sheet-lives{border-radius:99px;padding:2px 7px}
+.feedback-card.celebrate{animation:passPop .6s ease}
+@keyframes bannerIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes lifeHit{0%,100%{transform:none}20%{transform:translateX(-5px) scale(1.08)}40%{transform:translateX(5px) scale(1.08)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+@keyframes passPop{0%{transform:scale(1)}40%{transform:scale(1.03);box-shadow:0 0 0 4px rgba(115,169,255,.45)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.attempt-banner,.sheet-result,.tries-label.hit,.sheet-lives.hit,.feedback-card.celebrate{animation:none}}
 .result-code{font-size:13px;font-weight:700;text-align:center;color:#c9dbff;margin:10px 0 0;letter-spacing:.12em}.sync-status{font-size:12px;text-align:center;margin:6px 0 0;color:#91abd3}.sync-status.sent{color:#7ee0a8}.sync-status.waiting{color:#ffcf7a}.result-description{font-size:12px;color:var(--muted);text-align:center;margin:17px 0}.result-actions{display:flex;justify-content:center;gap:10px}.result-actions .button{font-size:12px;min-height:43px;padding:12px 21px}.section-top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:18px}.section-top .eyebrow{margin-bottom:10px}.section-top h1{font-size:42px;letter-spacing:-.04em;margin:0}.board-rule{color:var(--muted);font-size:13px}.board-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden}.board-empty{text-align:center;padding:50px 20px}.board-empty>span{display:block;font-size:60px;line-height:1;color:var(--accent);margin-bottom:20px}.board-empty h2{font-size:24px;margin-bottom:10px}.board-empty p{font-size:13px;color:var(--muted);margin:0}table{border-collapse:collapse;width:100%;text-align:left;table-layout:fixed}th,td{padding:17px 21px;border-bottom:1px solid var(--line);font-size:13px}th{font-size:10px;letter-spacing:.08em;color:var(--accent-soft);font-weight:700;background:#152544}th:first-child{width:13%}th:nth-child(2){width:47%}th:nth-child(3),th:nth-child(4){width:20%;text-align:right}td:nth-child(3),td:nth-child(4){text-align:right;font-variant-numeric:tabular-nums}td:last-child{color:var(--accent);font-weight:700}td.player-cell{font-weight:700;overflow-wrap:anywhere}td.player-cell small{display:block;font-size:10px;color:var(--muted);font-weight:400;margin-top:3px}.rank-number{width:29px;height:29px;display:grid;place-items:center;border-radius:50%;background:#213b66;font-weight:700;font-size:12px}.rank-number.first{background:var(--accent);color:#07132c}tbody tr:last-child td{border-bottom:0}.board-note{color:var(--muted);font-size:12px;margin:18px 0}.fatal{padding:30px;background:var(--surface);border-radius:20px;border:1px solid var(--line)}.fatal h1{font-size:30px}.fatal p{color:var(--muted)}
 .game-dialog{width:min(530px,calc(100vw - 28px));max-height:calc(100dvh - 36px);padding:0;border:1px solid #5a78a9;border-radius:22px;background:#101c32;color:var(--text);box-shadow:0 30px 100px #0009}.game-dialog::backdrop{background:#030712e8;backdrop-filter:blur(7px)}.dialog-heading{padding:21px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:20px}.dialog-heading h2{font-size:23px;letter-spacing:-.03em;margin:0}.close-button{background:#284472;width:32px;height:32px;border-radius:50%;font-size:26px;line-height:1;color:var(--text);display:grid;place-items:center}.dialog-body{padding:23px 25px}.help-steps{margin:0;padding-left:22px;color:var(--muted);font-size:13px;line-height:1.65}.help-steps li{padding-left:3px;margin-bottom:12px}.help-steps strong{color:var(--text)}.scoring-note{margin:19px 0 23px;padding-top:17px;border-top:1px solid var(--line)}.scoring-note>summary{font-size:12px;color:var(--accent-soft);font-weight:700;cursor:pointer}.scoring-note p{font-size:11px;line-height:1.65;color:var(--muted);margin:12px 0 0}.picture-dialog{width:min(1100px,calc(100vw - 22px));background:#0b1528}.picture-dialog>img{display:block;width:100%;max-height:78dvh;object-fit:contain;background:#e5ebf5}.picture-dialog .dialog-heading{padding:15px 20px}.picture-dialog .dialog-heading h2{font-size:16px}.finish-dialog{max-width:400px}.finish-dialog h2{font-size:28px;margin-bottom:12px}.finish-dialog p{font-size:13px;color:var(--muted);margin-bottom:25px}.finish-dialog .button+.button{margin-top:10px}.dialog-fallback[open]{display:block;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;z-index:100;box-shadow:0 0 0 100vmax #030712e8}.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;max-width:calc(100vw - 28px);padding:12px 18px;background:#d6e7ff;color:#10264c;border:1px solid var(--accent);border-radius:12px;z-index:100;font-size:12px;box-shadow:0 12px 35px #0005}.noscript{position:fixed;left:20px;right:20px;bottom:20px;padding:20px;background:#442d25;color:#ffdbce;border:1px solid #ffafa0;border-radius:12px;z-index:110;font-size:14px}
 @media(min-width:1350px){.site-main{padding-top:65px;padding-bottom:50px}.intro-grid{gap:95px}.start-card{padding:34px 37px}.bottom-caption{margin-top:65px}}
@@ -73,7 +85,7 @@ body{isolation:isolate}
         <div class="eyebrow"><span class="live-dot"></span>THE PICTURE CHALLENGE</div>
         <h1 id="introTitle">Look. <br>Write. <br><span>Match.</span></h1>
         <p class="intro-subtitle">AI Prompting Challenge</p><p class="lead">Look at the picture. Write what you see.</p>
-        <div class="intro-tags"><span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="13" r="8"></circle><path d="M9 2h6m-3 3v8l3 2"></path></svg><b id="durationLabel">10 minutes</b></span><span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m12 3 9 5-9 5-9-5 9-5Z"></path><path d="m3 12 9 5 9-5m-18 4 9 5 9-5"></path></svg><b>4 levels</b></span><span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 7a8.5 8.5 0 1 0 .1 9M20 3v5.5h-5.5"></path></svg><b id="triesIntro">5 lives</b></span></div>
+        <div class="intro-tags"><span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="13" r="8"></circle><path d="M9 2h6m-3 3v8l3 2"></path></svg><b id="durationLabel">10 minutes</b></span><span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m12 3 9 5-9 5-9-5 9-5Z"></path><path d="m3 12 9 5 9-5m-18 4 9 5 9-5"></path></svg><b>4 levels</b></span><span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 7a8.5 8.5 0 1 0 .1 9M20 3v5.5h-5.5"></path></svg><b id="triesIntro">8 lives</b></span></div>
       </div>
       <div class="start-card">
         <div class="card-topline"><span>YOUR TURN</span><span class="spark" aria-hidden="true">✳</span></div>
@@ -86,7 +98,7 @@ body{isolation:isolate}
           <p class="form-note">Your timer starts when you press Start game.</p>
         </form>
         <div id="resumeBox" class="resume-box" hidden><p id="resumeName"></p><p class="muted">Your timer is still running.</p><button class="button primary full" id="resumeButton" type="button">Continue game <span aria-hidden="true">→</span></button></div>
-        <div class="level-route" aria-label="Pass marks"><div><span class="route-number">1</span><span>50%</span></div><div><span class="route-number">2</span><span>80%</span></div><div><span class="route-number">3</span><span class="route-number">4</span><span>90% to pass</span></div></div>
+        <div class="level-route" aria-label="Pass marks"><div><span class="route-number">1</span><span>50%</span></div><div><span class="route-number">2</span><span>70%</span></div><div><span class="route-number">3</span><span class="route-number">4</span><span>80% to pass</span></div></div>
         <p class="ease-note">Spelling and grammar do not need to be perfect.</p>
       </div></div>
       <div class="bottom-caption"><span>LESS HELP. MORE CHALLENGE.</span><span>Pictures get harder at each level.</span></div>
@@ -97,8 +109,8 @@ body{isolation:isolate}
       <div class="progress-row" id="roundProgress" aria-label="Level progress"></div>
       <div class="game-grid">
         <section class="picture-card" aria-labelledby="pictureHeading"><div class="picture-header"><h2 id="pictureHeading">Describe this picture</h2><span id="passBadge" class="pass-badge">50% to pass</span></div><button class="picture-button" id="enlargePicture" type="button" aria-label="Enlarge picture"><img id="referenceImage" alt="Level 1 picture"><span class="enlarge-label" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"></path></svg></span></button><div id="hintsSection" class="hints-section"><div class="hints-header"><h3>Hints</h3><span id="hintCount">5 hints</span></div><ul id="hintList" class="hint-list"></ul></div></section>
-        <div class="answer-column"><form id="promptForm" class="prompt-card"><div class="prompt-heading"><label for="promptInput">Your description</label><span class="tries-label" id="attemptsLabel">5 lives left</span></div><button type="button" id="writeButton" class="write-button"><span id="writePreview"></span></button><textarea id="promptInput" name="prompt" maxlength="500" spellcheck="true" placeholder="Write what you see…" aria-describedby="promptCount"></textarea><div class="prompt-meta"><span id="writingNote">Short sentences are fine.</span><span id="promptCount">0 / 500</span></div><p class="form-error" id="promptError" role="alert" hidden></p><button type="submit" id="checkButton" class="button primary full">Check my prompt <span aria-hidden="true">↗</span></button><button type="button" id="nextButton" class="button primary full" hidden>Next level <span aria-hidden="true">→</span></button></form>
-        <section id="feedbackCard" class="feedback-card" aria-labelledby="feedbackHeading"><div class="feedback-heading"><h2 id="feedbackHeading">Your match</h2><span id="scoreValue" class="score-value">—</span></div><div class="score-track" id="scoreTrack" role="progressbar" aria-label="Picture match" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="scoreFill" class="score-fill"></div><span class="score-marker" id="scoreMarker"></span></div><p id="scoreTarget" class="score-target">50% to pass</p><p id="feedbackSummary" class="feedback-summary" role="status" aria-live="polite">Your score appears here.</p></section>
+        <div class="answer-column"><form id="promptForm" class="prompt-card"><div class="prompt-heading"><label for="promptInput">Your description</label><span class="tries-label" id="attemptsLabel">8 lives left</span></div><button type="button" id="writeButton" class="write-button"><span id="writePreview"></span></button><textarea id="promptInput" name="prompt" maxlength="500" spellcheck="true" placeholder="Write what you see…" aria-describedby="promptCount"></textarea><div class="prompt-meta"><span id="writingNote">Short sentences are fine.</span><span id="promptCount">0 / 500</span></div><p class="form-error" id="promptError" role="alert" hidden></p><button type="submit" id="checkButton" class="button primary full">Check my prompt <span aria-hidden="true">↗</span></button><button type="button" id="nextButton" class="button primary full" hidden>Next level <span aria-hidden="true">→</span></button></form>
+        <section id="feedbackCard" class="feedback-card" aria-labelledby="feedbackHeading"><div class="feedback-heading"><h2 id="feedbackHeading">Your match</h2><span id="scoreValue" class="score-value">—</span></div><div class="score-track" id="scoreTrack" role="progressbar" aria-label="Picture match" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="scoreFill" class="score-fill"></div><span class="score-marker" id="scoreMarker"></span></div><p id="scoreTarget" class="score-target">50% to pass</p><p id="feedbackSummary" class="feedback-summary" role="status" aria-live="polite">Your score appears here.</p><div id="attemptBanner" class="attempt-banner" role="alert" hidden><strong id="attemptTitle"></strong><span id="attemptLives"></span><span id="attemptTip"></span></div></section>
         <button id="finishButton" type="button" class="finish-button">Finish early</button></div>
       </div>
     </section>
@@ -113,14 +125,14 @@ body{isolation:isolate}
   </main>
   <footer class="footer wrap"><span>NNBD · KICK OFF 2027</span><span>Look. Write. Match.</span></footer>
 
-  <dialog class="game-dialog" id="helpDialog" aria-labelledby="helpTitle"><div class="dialog-heading"><h2 id="helpTitle">How to play</h2><button id="helpClose" class="close-button" type="button" aria-label="Close help">×</button></div><div class="dialog-body"><ol class="help-steps"><li>Look at the picture.</li><li>Write your description. Press <strong>Check my prompt</strong>.</li><li>Pass marks: Level 1 <strong>50%</strong>, Level 2 <strong>80%</strong>, Levels 3–4 <strong>90%</strong>.</li><li>You have <strong id="helpDuration">10 minutes</strong> and <strong id="helpAttempts">5 lives in total</strong>. Only incorrect answers use a life.</li><li>Level 1 has <strong>5 hints</strong>. Levels 2–4 have <strong>no hints</strong>.</li><li>Screenshot your final result. Play again as often as you like.</li></ol><details class="scoring-note"><summary>About the game</summary><p>The pictures get harder at each level. Each level has six pictures and you get one of them at random. Colours also change for each player. The game checks your description against visible details. Common alternative words and small spelling mistakes count. It uses local word matching, not a live AI model.</p><p>The timer continues if you leave or refresh the page. You can play unlimited rounds. Your best round stays on this device.</p></details><button class="button primary full" id="helpDone" type="button">Got it</button></div></dialog>
+  <dialog class="game-dialog" id="helpDialog" aria-labelledby="helpTitle"><div class="dialog-heading"><h2 id="helpTitle">How to play</h2><button id="helpClose" class="close-button" type="button" aria-label="Close help">×</button></div><div class="dialog-body"><ol class="help-steps"><li>Look at the picture.</li><li>Write your description. Press <strong>Check my prompt</strong>.</li><li>Pass marks: Level 1 <strong>50%</strong>, Level 2 <strong>70%</strong>, Levels 3–4 <strong>80%</strong>.</li><li>You have <strong id="helpDuration">10 minutes</strong> and <strong id="helpAttempts">5 lives in total</strong>. Only incorrect answers use a life.</li><li>Level 1 has <strong>5 hints</strong>. Levels 2–4 have <strong>no hints</strong>.</li><li>Screenshot your final result. Play again as often as you like.</li></ol><details class="scoring-note"><summary>About the game</summary><p>The pictures get harder at each level. Each level has six pictures and you get one of them at random. Colours also change for each player. The game checks your description against visible details. Common alternative words and small spelling mistakes count. It uses local word matching, not a live AI model.</p><p>The timer continues if you leave or refresh the page. You can play unlimited rounds. Your best round stays on this device.</p></details><button class="button primary full" id="helpDone" type="button">Got it</button></div></dialog>
   <dialog class="picture-dialog game-dialog" id="pictureDialog" aria-labelledby="pictureDialogTitle"><div class="dialog-heading"><h2 id="pictureDialogTitle">Picture</h2><button id="pictureClose" class="close-button" type="button" aria-label="Close picture">×</button></div><img id="largeImage" alt="Enlarged picture"></dialog>
   <dialog class="game-dialog finish-dialog" id="finishDialog" aria-labelledby="finishTitle"><div class="dialog-body"><h2 id="finishTitle">Finish now?</h2><p>Your current result will be saved.</p><button id="cancelFinish" type="button" class="button primary full">Keep playing</button><button id="confirmFinish" type="button" class="button quiet full">Finish game</button></div></dialog>
   <div id="writeSheet" class="write-sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden><div class="sheet-inner" id="sheetInner">
 <div class="sheet-top"><strong id="sheetTitle">Level 1 / 4</strong><span id="sheetLives" class="sheet-lives"></span><span id="sheetTime" class="sheet-time"></span><button type="button" id="sheetClose" class="sheet-close" aria-label="Close and keep my text">✕</button></div>
 <button type="button" class="sheet-picture" id="sheetPicture" aria-label="Enlarge picture"><img id="sheetImage" alt=""></button>
 <ul id="sheetHints" class="sheet-hints" aria-label="Hints"></ul>
-<p class="form-error sheet-error" id="sheetError" role="alert" hidden></p>
+<div class="sheet-result" id="sheetResult" role="alert" hidden><strong id="sheetResultTitle"></strong><span id="sheetResultText"></span></div><p class="form-error sheet-error" id="sheetError" role="alert" hidden></p>
 <div class="sheet-compose"><textarea id="sheetInput" maxlength="500" spellcheck="true" placeholder="Write what you see…" aria-label="Your description"></textarea><button type="button" id="sheetCheck" class="sheet-check"><span class="sheet-check-arrow" aria-hidden="true">↗</span>Check</button></div>
 </div></div><div class="toast" id="toast" role="status" hidden></div>
   <noscript><div class="noscript">This game needs JavaScript. Open the HTML file in your browser, outside an email preview.</div></noscript>
@@ -256,7 +268,7 @@ body{isolation:isolate}
   }
 })(window, document);
 </script>
-  <script>window.NOVO_CONFIG={durationMs:600000,maxLives:5,
+  <script>window.NOVO_CONFIG={durationMs:600000,maxLives:8,
     // Paste your Google Apps Script web app address between the quotes:
     resultsUrl:'https://script.google.com/macros/s/AKfycbxLPZEcQ1OMqjNdDtUP5wxWd9g9NlQA-7Le5pjLW6pPyqaSs6oJE0lTTquq4GZf3tA/exec'};
 window.NOVO_ASSETS={};
@@ -467,7 +479,7 @@ function imageFor(scene){
   function createRound(seed) {
     if(typeof seed!=='string'||!seed.length)throw new Error('A round seed is required.');
     var random=seeded(seed);
-    var thresholds=[50,80,90,90],budgets=[5,0,0,0],assets=global.NOVO_ASSETS||(global.NOVO_ASSETS={});
+    var thresholds=[50,70,80,80],budgets=[5,0,0,0],assets=global.NOVO_ASSETS||(global.NOVO_ASSETS={});
     var picks=[1,2,3,4].map(function(level){var options=TEMPLATES.filter(function(t){return t.level===level;});return options[Math.floor(random()*options.length)];});
     var levels=picks.map(function(t,index){
       var colour=t.slot?t.slot.options[Math.floor(random()*t.slot.options.length)]:null;
@@ -476,9 +488,9 @@ function imageFor(scene){
       staged.image=imageFor(staged);assets[staged.id]=staged.image;
       return staged;
     });
-    return {seed:seed,engineVersion:'levels24-v1',levels:levels,evaluate:function(index,prompt){if(!Number.isInteger(index)||index<0||index>=levels.length)throw new Error('Unknown level.');return evaluateScene(levels[index],prompt);},getHints:function(index){return levels[index]?levels[index].hints.slice(0,levels[index].hintBudget):[];}};
+    return {seed:seed,engineVersion:'levels24-v2',levels:levels,evaluate:function(index,prompt){if(!Number.isInteger(index)||index<0||index>=levels.length)throw new Error('Unknown level.');return evaluateScene(levels[index],prompt);},getHints:function(index){return levels[index]?levels[index].hints.slice(0,levels[index].hintBudget):[];}};
   }
-  global.NovoEngine={version:'levels24-v1',correctWord:correctWord,wordsOf:wordsOf,sceneCount:TEMPLATES.length,createRound:createRound,createLegacyRound:createRound,evaluateScene:evaluateScene,imageFor:imageFor,scenes:SCENES,templates:TEMPLATES,thresholds:[50,80,90,90],hintBudgets:[5,0,0,0]};
+  global.NovoEngine={version:'levels24-v2',correctWord:correctWord,wordsOf:wordsOf,sceneCount:TEMPLATES.length,createRound:createRound,createLegacyRound:createRound,evaluateScene:evaluateScene,imageFor:imageFor,scenes:SCENES,templates:TEMPLATES,thresholds:[50,70,80,80],hintBudgets:[5,0,0,0]};
 })(typeof window!=='undefined'?window:globalThis);
 
 
@@ -490,8 +502,8 @@ if (window.NNBDStartup) window.NNBDStartup.stage('Opening game screen');</script
   const MAX_LIVES = Number.isInteger(config.maxLives) && config.maxLives > 0 ? config.maxLives : 5;
   const TOTAL_LEVELS = 4;
   const MAX_PROMPT = 500;
-  const SCHEMA = 'nnbd-levels-v1';
-  const ENGINE_VERSION = 'levels24-v1';
+  const SCHEMA = 'nnbd-levels-v3';
+  const ENGINE_VERSION = 'levels24-v2';
   const RULES_VERSION = 'five-lives-v1';
   const SESSION_KEY = SCHEMA + '.session';
   const BOARD_KEY = SCHEMA + '.board';
@@ -774,14 +786,19 @@ if (window.NNBDStartup) window.NNBDStartup.stage('Opening game screen');</script
     if (active() && effectiveNow() >= session.endsAt) { finishRound('time'); return true; }
     return false;
   }
+  let lastClockText = '';
   function tick() {
     if (!active()) { $('timer').hidden = true; return; }
     if (checkDeadline()) return;
     const now = effectiveNow();
     const remaining = Math.max(0, session.endsAt - now);
     $('timer').hidden = false;
-    $('timeText').textContent = formatTime(remaining);
-    if (sheetOpen) { $('sheetTime').textContent = '⏱ ' + formatTime(remaining); $('sheetTime').classList.toggle('urgent', remaining <= 60000); }
+    const clock = formatTime(remaining);
+    if (clock !== lastClockText) {
+      lastClockText = clock;
+      $('timeText').textContent = clock;
+      if (sheetOpen) { $('sheetTime').textContent = '⏱ ' + clock; $('sheetTime').classList.toggle('urgent', remaining <= 60000); }
+    }
     $('timer').classList.toggle('urgent', remaining <= 60000);
     if (now - lastClockSave > 5000) { lastClockSave = now; saveSession(); }
   }
@@ -878,6 +895,7 @@ if (window.NNBDStartup) window.NNBDStartup.stage('Opening game screen');</script
     $('scoreTrack').setAttribute('aria-valuenow', String(score));
     $('feedbackCard').classList.toggle('passed', progress.passed);
     $('feedbackSummary').textContent = progress.passed ? 'Level passed! Ready for the next one?' : latest ? 'Not quite yet. Take another look and try again.' : 'Your score appears here.';
+    renderAttemptBanner(index);
   }
   function showGame(focus = true) {
     if (!active()) { if (session) renderResult(); else showStart(); return; }
@@ -885,6 +903,45 @@ if (window.NNBDStartup) window.NNBDStartup.stage('Opening game screen');</script
     renderGame();
     setView('play', focus);
     tick();
+  }
+  let lastCheck = null, sheetResultShown = false;
+  function missingKinds(feedback) {
+    const kinds = [];
+    const add = kind => { if (kinds.indexOf(kind) < 0) kinds.push(kind); };
+    feedback.filter(item => !item.matched).forEach(item => {
+      const key = item.key || '';
+      if (/colour|^brown$|^white_|^door$/.test(key)) add('colours');
+      else if (/count|^two_|^three_/.test(key)) add('how many');
+      else if (/_left$|_right$|_on_|^below$|^sitting$/.test(key)) add('where things are');
+      else add('things you can see');
+    });
+    return ['things you can see', 'colours', 'how many', 'where things are'].filter(kind => kinds.indexOf(kind) >= 0);
+  }
+  function joinWords(list) { return list.length < 2 ? list.join('') : list.slice(0, -1).join(', ') + ' and ' + list[list.length - 1]; }
+  function flashLives(id) {
+    const el = $(id); if (!el) return;
+    el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit');
+    setTimeout(() => el.classList.remove('hit'), 800);
+  }
+  function renderAttemptBanner(index) {
+    const show = lastCheck && !lastCheck.passed && lastCheck.level === index;
+    $('attemptBanner').hidden = !show;
+    if (!show) return;
+    $('attemptTitle').textContent = '✕ Not enough yet: ' + lastCheck.score + '% (you need ' + lastCheck.threshold + '%)';
+    $('attemptLives').textContent = 'You lost 1 life. ' + lastCheck.left + (lastCheck.left === 1 ? ' life left.' : ' lives left.');
+    $('attemptTip').textContent = lastCheck.kinds.length ? 'Add more about ' + joinWords(lastCheck.kinds) + '.' : 'Add more detail and try again.';
+  }
+  function showSheetResult() {
+    const index = session ? session.currentIndex : -1;
+    const show = sheetOpen && lastCheck && !lastCheck.passed && lastCheck.level === index;
+    $('sheetResult').hidden = !show;
+    $('sheetResult').classList.remove('stale');
+    sheetResultShown = !!show;
+    if (show) {
+      $('sheetResultTitle').textContent = '✕ ' + lastCheck.score + '%, you need ' + lastCheck.threshold + '%. You lost 1 life (' + lastCheck.left + ' left).';
+      $('sheetResultText').textContent = lastCheck.kinds.length ? 'Add more about ' + joinWords(lastCheck.kinds) + '.' : 'Add more detail and try again.';
+    }
+    if (sheetOpen) { lastSheetH = -1; requestAnimationFrame(sizeSheet); }
   }
   function submitPrompt(event) {
     event.preventDefault();
@@ -909,11 +966,14 @@ if (window.NNBDStartup) window.NNBDStartup.stage('Opening game screen');</script
       progress.passed = evaluation.score >= round.levels[session.currentIndex].threshold;
       session.draft = prompt;
       saveSession();
+      lastCheck = { level: session.currentIndex, passed: progress.passed, score: evaluation.score, threshold: round.levels[session.currentIndex].threshold, left: livesRemaining(), kinds: missingKinds(evaluation.feedback || []) };
+      if (!progress.passed) { try { if (navigator.vibrate) navigator.vibrate(livesRemaining() <= 0 ? [120, 80, 120] : 140); } catch (_) {} }
       if (progress.passed && !session.levels.every(level => level.passed) && livesRemaining() > 0) queueResult();
       if (session.levels.every(level => level.passed)) { finishRound('complete'); return; }
       if (livesRemaining() <= 0) { finishRound('lives'); return; }
       renderGame();
-      if (progress.passed) focusSafely($('nextButton'));
+      if (progress.passed) { const card = $('feedbackCard'); card.classList.remove('celebrate'); void card.offsetWidth; card.classList.add('celebrate'); focusSafely($('nextButton')); }
+      else flashLives('attemptsLabel');
     } catch (error) {
       reportError('Checking a description', error);
       $('promptError').textContent = 'We could not check that description. Please try again.';
@@ -928,6 +988,7 @@ if (window.NNBDStartup) window.NNBDStartup.stage('Opening game screen');</script
     if (livesRemaining() <= 0) { finishRound('lives'); return; }
     session.currentIndex++;
     session.draft = '';
+    lastCheck = null;
     saveSession();
     showGame();
   }
@@ -1010,7 +1071,7 @@ if (window.NNBDStartup) window.NNBDStartup.stage('Opening game screen');</script
   let sheetOpen = false, sheetScroll = 0, sheetFrame = 0, sheetLeaving = 0;
   // Until the keyboard has finished opening, the panel keeps the size it will have with the keyboard up,
   // so nothing jumps while the keyboard slides in.
-  let awaitingKeyboard = false, keyboardTimer = 0, keyboardEstimate = 0;
+  let awaitingKeyboard = false, keyboardTimer = 0, keyboardEstimate = 0, lastSheetH = -1, lastSheetTop = -1;
   function sizeSheet() {
     const vv = window.visualViewport;
     let height = vv ? vv.height : window.innerHeight;
@@ -1019,9 +1080,9 @@ if (window.NNBDStartup) window.NNBDStartup.stage('Opening game screen');</script
       if (height <= estimate * 1.15) awaitingKeyboard = false;
       else height = Math.min(height, estimate);
     }
-    $('sheetInner').style.setProperty('--sheet-h', Math.round(height) + 'px');
-    $('sheetInner').style.transform = 'translateY(' + (vv ? vv.offsetTop : 0) + 'px)';
-    fitSheetImage();
+    const h = Math.round(height), top = vv ? vv.offsetTop : 0;
+    if (h !== lastSheetH) { lastSheetH = h; $('sheetInner').style.setProperty('--sheet-h', h + 'px'); fitSheetImage(); }
+    if (top !== lastSheetTop) { lastSheetTop = top; $('sheetInner').style.transform = top ? 'translateY(' + top + 'px)' : ''; }
   }
   // Show the whole picture, as large as the space allows, never cropped or stretched
   function fitSheetImage() {
@@ -1058,6 +1119,7 @@ if (window.NNBDStartup) window.NNBDStartup.stage('Opening game screen');</script
     sheet.classList.remove('leaving');
     sheet.classList.add('entering');
     sheet.hidden = false;
+    lastSheetH = -1; lastSheetTop = -1;
     sizeSheet();
     void sheet.offsetWidth;
     requestAnimationFrame(() => sheet.classList.remove('entering'));
@@ -1065,7 +1127,9 @@ if (window.NNBDStartup) window.NNBDStartup.stage('Opening game screen');</script
     const input = $('sheetInput');
     try { input.focus({ preventScroll: true }); } catch (_) { input.focus(); }
     const end = input.value.length; try { input.setSelectionRange(end, end); } catch (_) {}
+    lastClockText = '';
     tick();
+    showSheetResult();
   }
   function closeSheet() {
     if (!sheetOpen) return;
@@ -1079,20 +1143,33 @@ if (window.NNBDStartup) window.NNBDStartup.stage('Opening game screen');</script
     clearTimeout(sheetLeaving);
     sheetLeaving = setTimeout(() => { if (!sheetOpen) { sheet.hidden = true; sheet.classList.remove('leaving'); } }, 160);
   }
-  function keepSheetText() {
+  let draftTimer = 0;
+  function keepSheetText(now) {
     if (!active()) return;
     session.draft = $('sheetInput').value.slice(0, MAX_PROMPT);
-    $('promptInput').value = session.draft;
-    saveSession();
+    clearTimeout(draftTimer);
+    if (now) { $('promptInput').value = session.draft; saveSession(); }
+    else draftTimer = setTimeout(() => keepSheetText(true), 700);
   }
   function checkFromSheet() {
     if (!sheetOpen) return;
     if (!$('sheetInput').value.trim()) { $('sheetError').textContent = 'Please write your description first.'; $('sheetError').hidden = false; $('sheetInput').focus(); return; }
-    keepSheetText();
-    closeSheet();
+    keepSheetText(true);
+    const index = session.currentIndex;
     submitPrompt({ preventDefault() {} });
-    const card = $('feedbackCard');
-    if (card && view === 'play') setTimeout(() => card.scrollIntoView({ block: 'center', behavior: 'smooth' }), 60);
+    if (!sheetOpen || view !== 'play') return;          // time or lives ran out: the result screen is showing
+    if (session.levels[index].passed) {
+      closeSheet();
+      const card = $('feedbackCard');
+      if (card) setTimeout(() => card.scrollIntoView({ block: 'center', behavior: 'smooth' }), 60);
+      return;
+    }
+    // Not enough: keep the panel, the text and the keyboard, and show what to add
+    $('sheetLives').textContent = '· ' + $('attemptsLabel').textContent;
+    flashLives('sheetLives');
+    showSheetResult();
+    const input = $('sheetInput');
+    try { input.focus({ preventScroll: true }); } catch (_) { input.focus(); }
   }
   function showPicture() {
     if (!active() || checkDeadline()) return;
@@ -1142,11 +1219,12 @@ if (window.NNBDStartup) window.NNBDStartup.stage('Opening game screen');</script
     $('enlargePicture').addEventListener('click', showPicture);
     $('writeButton').addEventListener('click', openSheet);
     $('promptInput').addEventListener('focus', () => { if (sheetQuery.matches) { $('promptInput').blur(); openSheet(); } });
-    $('sheetInput').addEventListener('input', () => { $('sheetError').hidden = true; keepSheetText(); });
+    $('sheetInput').addEventListener('input', () => { if (!$('sheetError').hidden) $('sheetError').hidden = true; if (sheetResultShown) { sheetResultShown = false; $('sheetResult').classList.add('stale'); } keepSheetText(false); });
     $('sheetCheck').addEventListener('click', checkFromSheet);
-    $('sheetClose').addEventListener('click', () => { keepSheetText(); closeSheet(); renderGame(); });
-    $('sheetPicture').addEventListener('click', () => { keepSheetText(); closeSheet(); renderGame(); showPicture(); });
-    $('writeSheet').addEventListener('touchmove', event => { if (!event.target.closest('#sheetInput, #sheetHints')) event.preventDefault(); }, { passive: false });
+    $('sheetCheck').addEventListener('pointerdown', event => event.preventDefault());
+    $('sheetCheck').addEventListener('mousedown', event => event.preventDefault());
+    $('sheetClose').addEventListener('click', () => { keepSheetText(true); closeSheet(); renderGame(); });
+    $('sheetPicture').addEventListener('click', () => { keepSheetText(true); closeSheet(); renderGame(); showPicture(); });
     if (window.visualViewport) { window.visualViewport.addEventListener('resize', scheduleSheet); window.visualViewport.addEventListener('scroll', scheduleSheet); }
     window.addEventListener('resize', scheduleSheet);
     $('pictureClose').addEventListener('click', () => closeDialog($('pictureDialog')));
@@ -1157,7 +1235,8 @@ if (window.NNBDStartup) window.NNBDStartup.stage('Opening game screen');</script
     $('resultBoard').addEventListener('click', showBoard);
     $('boardBack').addEventListener('click', backFromBoard);
     $('newParticipant').addEventListener('click', newParticipant);
-    window.addEventListener('pagehide', () => { if (active()) { effectiveNow(); saveSession(); } });
+    window.addEventListener('pagehide', () => { if (sheetOpen) keepSheetText(true); if (active()) { effectiveNow(); saveSession(); } });
+    document.addEventListener('visibilitychange', () => { if (document.hidden && sheetOpen) keepSheetText(true); });
     document.addEventListener('visibilitychange', tick);
     loadOutbox();
     window.addEventListener('online', flushResults);
