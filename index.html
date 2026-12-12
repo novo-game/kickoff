@@ -98,7 +98,7 @@ body{isolation:isolate}
           <p class="form-note">Your timer starts when you press Start game.</p>
         </form>
         <div id="resumeBox" class="resume-box" hidden><p id="resumeName"></p><p class="muted">Your timer is still running.</p><button class="button primary full" id="resumeButton" type="button">Continue game <span aria-hidden="true">→</span></button></div>
-        <div class="level-route" aria-label="Pass marks"><div><span class="route-number">1</span><span>50%</span></div><div><span class="route-number">2</span><span>70%</span></div><div><span class="route-number">3</span><span class="route-number">4</span><span>80% to pass</span></div></div>
+        <div class="level-route" aria-label="Pass marks"><div><span class="route-number">1</span><span>50%</span></div><div><span class="route-number">2</span><span>80%</span></div><div><span class="route-number">3</span><span class="route-number">4</span><span>90% to pass</span></div></div>
         <p class="ease-note">Spelling and grammar do not need to be perfect.</p>
       </div></div>
       <div class="bottom-caption"><span>LESS HELP. MORE CHALLENGE.</span><span>Pictures get harder at each level.</span></div>
@@ -125,7 +125,7 @@ body{isolation:isolate}
   </main>
   <footer class="footer wrap"><span>NNBD · KICK OFF 2027</span><span>Look. Write. Match.</span></footer>
 
-  <dialog class="game-dialog" id="helpDialog" aria-labelledby="helpTitle"><div class="dialog-heading"><h2 id="helpTitle">How to play</h2><button id="helpClose" class="close-button" type="button" aria-label="Close help">×</button></div><div class="dialog-body"><ol class="help-steps"><li>Look at the picture.</li><li>Write your description. Press <strong>Check my prompt</strong>.</li><li>Pass marks: Level 1 <strong>50%</strong>, Level 2 <strong>70%</strong>, Levels 3–4 <strong>80%</strong>.</li><li>You have <strong id="helpDuration">10 minutes</strong> and <strong id="helpAttempts">5 lives in total</strong>. Only incorrect answers use a life.</li><li>Level 1 has <strong>4 hints</strong>. Levels 2–4 have <strong>no hints</strong>.</li><li>Screenshot your final result. Play again as often as you like.</li></ol><details class="scoring-note"><summary>About the game</summary><p>The pictures get harder at each level. Each level has six pictures and you get one of them at random. Colours also change for each player. The game checks your description against visible details. Common alternative words and small spelling mistakes count. It uses local word matching, not a live AI model.</p><p>The timer continues if you leave or refresh the page. You can play unlimited rounds. Your best round stays on this device.</p></details><button class="button primary full" id="helpDone" type="button">Got it</button></div></dialog>
+  <dialog class="game-dialog" id="helpDialog" aria-labelledby="helpTitle"><div class="dialog-heading"><h2 id="helpTitle">How to play</h2><button id="helpClose" class="close-button" type="button" aria-label="Close help">×</button></div><div class="dialog-body"><ol class="help-steps"><li>Look at the picture.</li><li>Write your description. Press <strong>Check my prompt</strong>.</li><li>Pass marks: Level 1 <strong>50%</strong>, Level 2 <strong>80%</strong>, Levels 3–4 <strong>90%</strong>.</li><li>You have <strong id="helpDuration">10 minutes</strong> and <strong id="helpAttempts">5 lives in total</strong>. Only incorrect answers use a life.</li><li>Level 1 has <strong>4 hints</strong>. Levels 2–4 have <strong>no hints</strong>.</li><li>Screenshot your final result. Play again as often as you like.</li></ol><details class="scoring-note"><summary>About the game</summary><p>The pictures get harder at each level. Each level has six pictures and you get one of them at random. Colours also change for each player. The game checks your description against visible details. Common alternative words and small spelling mistakes count. It uses local word matching, not a live AI model.</p><p>The timer continues if you leave or refresh the page. You can play unlimited rounds. Your best round stays on this device.</p></details><button class="button primary full" id="helpDone" type="button">Got it</button></div></dialog>
   <dialog class="picture-dialog game-dialog" id="pictureDialog" aria-labelledby="pictureDialogTitle"><div class="dialog-heading"><h2 id="pictureDialogTitle">Picture</h2><button id="pictureClose" class="close-button" type="button" aria-label="Close picture">×</button></div><img id="largeImage" alt="Enlarged picture"></dialog>
   <dialog class="game-dialog finish-dialog" id="finishDialog" aria-labelledby="finishTitle"><div class="dialog-body"><h2 id="finishTitle">Finish now?</h2><p>Your current result will be saved.</p><button id="cancelFinish" type="button" class="button primary full">Keep playing</button><button id="confirmFinish" type="button" class="button quiet full">Finish game</button></div></dialog>
   <div id="writeSheet" class="write-sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden><div class="sheet-inner" id="sheetInner">
@@ -481,7 +481,7 @@ function imageFor(scene){
   function createRound(seed) {
     if(typeof seed!=='string'||!seed.length)throw new Error('A round seed is required.');
     var random=seeded(seed);
-    var thresholds=[50,70,80,80],budgets=[4,0,0,0],assets=global.NOVO_ASSETS||(global.NOVO_ASSETS={});
+    var thresholds=[50,80,90,90],budgets=[4,0,0,0],assets=global.NOVO_ASSETS||(global.NOVO_ASSETS={});
     var picks=[1,2,3,4].map(function(level){var options=TEMPLATES.filter(function(t){return t.level===level;});return options[Math.floor(random()*options.length)];});
     var levels=picks.map(function(t,index){
       var colour=t.slot?t.slot.options[Math.floor(random()*t.slot.options.length)]:null;
@@ -492,7 +492,7 @@ function imageFor(scene){
     });
     return {seed:seed,engineVersion:'levels24-v2',levels:levels,evaluate:function(index,prompt){if(!Number.isInteger(index)||index<0||index>=levels.length)throw new Error('Unknown level.');return evaluateScene(levels[index],prompt);},getHints:function(index){return levels[index]?levels[index].hints.slice(0,levels[index].hintBudget):[];}};
   }
-  global.NovoEngine={version:'levels24-v2',correctWord:correctWord,wordsOf:wordsOf,sceneCount:TEMPLATES.length,createRound:createRound,createLegacyRound:createRound,evaluateScene:evaluateScene,imageFor:imageFor,scenes:SCENES,templates:TEMPLATES,thresholds:[50,70,80,80],hintBudgets:[4,0,0,0]};
+  global.NovoEngine={version:'levels24-v2',correctWord:correctWord,wordsOf:wordsOf,sceneCount:TEMPLATES.length,createRound:createRound,createLegacyRound:createRound,evaluateScene:evaluateScene,imageFor:imageFor,scenes:SCENES,templates:TEMPLATES,thresholds:[50,80,90,90],hintBudgets:[4,0,0,0]};
 })(typeof window!=='undefined'?window:globalThis);
 
 
